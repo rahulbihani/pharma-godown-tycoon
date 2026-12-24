@@ -49,7 +49,7 @@ function feed(msg, kind) {
 function begin(fresh) {
   if (fresh) G.newGame($('#firmin').value.trim().slice(0, 40)); else if (!G.load()) G.newGame('');
   started = true; $('#start').classList.remove('show'); $('#hud').classList.add('show');
-  W.setFirm(G.S.firm); sync();
+  W.setFirm(G.S.firm); W.endIntro(); sync();
   G.S.log.slice(0, 3).reverse().forEach((n) => feed(n.m, n.k));
   if (fresh) $('#help').classList.add('show');
   G.save();
@@ -122,7 +122,7 @@ function loop() {
 }
 
 W.initWorld($('#game'));
-W.setFirm('Pharma Godown Tycoon');
+W.setFirm('Pharma Godown Tycoon'); W.setStockFill(0.85);
 UI.initUI();
 if (G.hasSave()) $('#contbtn').style.display = '';
 $('#start').classList.add('show');
