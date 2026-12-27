@@ -2,6 +2,7 @@
 import * as G from './sim.js';
 import * as ADV from './advisor.js';
 import * as DO from './actions.js';
+import { icon } from './icons.js';
 import { GST, COMPANIES, COMPANY, PRODUCTS, MOLECULES, OWN_COST_F, SEG, CHANNELS, CH_COLOR, DEPT, DEPTS, ROLES, CAMPAIGNS } from './data.js';
 
 const $ = (s) => document.querySelector(s);
@@ -78,7 +79,7 @@ function catView() {
   h += `<table><tr><th>Product</th><th>Category</th><th>Company</th><th>Your rate</th><th>In stock</th><th>Demand/day</th><th>Asked</th><th>Order qty</th></tr>`;
   for (const pid of ids) {
     const p = PRODUCTS[pid], v = S.vel[pid] || 0, q = cartOf(p.cid)[pid];
-    h += `<tr><td>${esc(p.name)} <small>${p.pack}</small>${p.cold ? ' ' + tag('❄ cold chain', '#38bdf8') : ''}</td><td>${catLabel(p.cat)}</td><td>${COMPANY[p.cid].name}${S.auth[p.cid] ? ' <b class="good">✓</b>' : ''}</td><td>${inr(G.buyPrice(pid))}</td><td>${G.stock(pid)}${G.incomingUnits(pid) ? ' <small>+' + G.incomingUnits(pid) + ' coming</small>' : ''}</td><td>${v ? v.toFixed(1) : '–'}</td><td class="${S.req[pid] >= 0.5 && !G.stock(pid) ? 'warn' : ''}">${S.req[pid] >= 0.5 ? Math.max(1, Math.round(S.req[pid])) + '×' : '–'}</td><td class="qty nowrap"><input type="number" min="0" step="10" value="${q || ''}" placeholder="0" data-cart="${pid}" data-cid="${p.cid}"> ${B('+50', 'cadd', pid + '|50')}</td></tr>`;
+    h += `<tr><td>${esc(p.name)} <small>${p.pack}</small>${p.cold ? ' ' + `<span class="cold">${icon('cold')}cold chain</span>` : ''}</td><td>${catLabel(p.cat)}</td><td>${COMPANY[p.cid].name}${S.auth[p.cid] ? ' <b class="good">✓</b>' : ''}</td><td>${inr(G.buyPrice(pid))}</td><td>${G.stock(pid)}${G.incomingUnits(pid) ? ' <small>+' + G.incomingUnits(pid) + ' coming</small>' : ''}</td><td>${v ? v.toFixed(1) : '–'}</td><td class="${S.req[pid] >= 0.5 && !G.stock(pid) ? 'warn' : ''}">${S.req[pid] >= 0.5 ? Math.max(1, Math.round(S.req[pid])) + '×' : '–'}</td><td class="qty nowrap"><input type="number" min="0" step="10" value="${q || ''}" placeholder="0" data-cart="${pid}" data-cid="${p.cid}"> ${B('+50', 'cadd', pid + '|50')}</td></tr>`;
   }
   h += `</table><div class="foot"><span id="cartline">${allCartLine()}</span><span>${B('+100 of each shown', 'caddall', 100)} ${B('Clear all carts', 'cclear')} ${B('Place all orders', 'poall', '', 'pri')}</span></div>`;
   return h + `<p class="hint">Rack space: ${G.unitsTotal() + G.incomingUnits()} / ${G.capacity()} units. Authorised companies need at least ₹25,000 per order.</p>`;
@@ -155,22 +156,22 @@ P.purchase = () => {
     let h = '<h3>Goods in transit</h3>';
     h += S.pos.length ? `<table><tr><th>Supplier</th><th>Items</th><th>Value</th><th>Arrives</th></tr>` + S.pos.map((p) => `<tr><td>${COMPANY[p.cid].name}</td><td>${p.lines.map((l) => (l.q + l.free) + ' × ' + pname(l.pid) + (l.free ? ' <span class="good">(+' + l.free + ' free)</span>' : '')).join(' · ')}</td><td>${inr(p.val)}</td><td>${G.dateStr(p.arrive)}</td></tr>`).join('') + '</table>' : empty('Nothing in transit.');
     h += '<h3>Supplier bills (auto-paid on due date if cash is available)</h3>';
-    h += S.payables.length ? `<table><tr><th>Company</th><th>Amount</th><th>Due</th><th></th></tr>` + S.payables.map((p) => `<tr><td>${G.compName(p.cid)}</td><td>${inr(p.amt)}</td><td class="${p.due < S.day ? 'bad' : ''}">${G.dateStr(p.due)}${p.due < S.day ? ' · OVERDUE' : ''}</td><td>${B('Pay now', 'pay', p.id)}</td></tr>`).join('') + '</table>' : empty('No supplier bills outstanding.');
+    h += S.payables.length ? `<table><tr><th>Company</th><th>Amount</th><th>Due</th><th></th></tr>` + S.payables.map((p) => `<tr><td>${G.compName(p.cid)}</td><td>${inr(p.amt)}</td><td class="${p.due < S.day ? 'bad' : ''}">${G.dateStr(p.due)}${p.due < S.day ? ' · overdue' : ''}</td><td>${B('Pay now', 'pay', p.id)}</td></tr>`).join('') + '</table>' : empty('No supplier bills outstanding.');
     return h;
   }
   const c = COMPANY[st.cid], auth = !!S.auth[c.id];
   let list = '<div class="colist">';
-  for (const x of COMPANIES) list += `<button class="co ${x.id === c.id ? 'on' : ''}" data-a="co" data-v="${x.id}"><i style="background:${x.color}"></i><span>${x.name}<small>${x.city}</small></span>${S.auth[x.id] ? '<b class="good">✓</b>' : ''}${S.scheme && S.scheme.cid === x.id ? '<b>🎁</b>' : ''}</button>`;
+  for (const x of COMPANIES) list += `<button class="co ${x.id === c.id ? 'on' : ''}" data-a="co" data-v="${x.id}"><i style="background:${x.color}"></i><span>${x.name}<small>${x.city}</small></span>${S.auth[x.id] ? '<b class="good">✓</b>' : ''}${S.scheme && S.scheme.cid === x.id ? `<span class="gift" title="Scheme live">${icon('gift')}</span>` : ''}</button>`;
   list += '</div>';
-  let h = `<div class="cohead"><div><h3 style="margin:0">${c.name} <small>· ${c.city}</small></h3><small>${c.focus}</small></div><div>${auth ? tag('AUTHORISED DISTRIBUTOR · PTS rate · ' + c.credit + ' days credit', '#4ade80') : tag('OPEN MARKET · PTS + 3% · cash & carry', '#fbbf24')}</div></div>`;
+  let h = `<div class="cohead"><div><h3 style="margin:0">${c.name} <small>· ${c.city}</small></h3><small>${c.focus}</small></div><div>${auth ? tag('Authorised distributor · PTS rate · ' + c.credit + ' days credit', '#4ade80') : tag('Open market · PTS + 3% · cash & carry', '#fbbf24')}</div></div>`;
   if (!auth) h += `<div class="note">Become their authorised distributor: security deposit <b>${inr(c.deposit)}</b> (refundable, stays in your net worth), needs reputation <b>${c.repNeed}+</b>. You get the PTS rate, credit, free-goods schemes and expiry / rate-difference claims. ${B('Get distributorship', 'auth', c.id, 'pri', S.rep < c.repNeed || S.cash < c.deposit)}</div>`;
-  if (S.scheme && S.scheme.cid === c.id) h += `<div class="note good">🎁 Scheme live: 10 + 1 free on every product${auth ? '' : ' (authorised distributors only)'} until ${G.dateStr(S.scheme.end)}.</div>`;
+  if (S.scheme && S.scheme.cid === c.id) h += `<div class="note good">${icon('gift')} Scheme live: 10 + 1 free on every product${auth ? '' : ' (authorised distributors only)'} until ${G.dateStr(S.scheme.end)}.</div>`;
   if (S.blocked[c.id]) h += `<div class="note bad">Supply stopped: an overdue bill is pending. Pay it at Accounts.</div>`;
   h += `<table><tr><th>Product</th><th>MRP</th><th>Your rate</th><th>Retail margin</th><th>In stock</th><th>Demand/day</th><th>Asked</th><th>Order qty</th></tr>`;
   const cart = cartOf(c.id);
   for (const pid of c.pids) {
     const p = PRODUCTS[pid], bp = G.buyPrice(pid), v = S.vel[pid] || 0;
-    h += `<tr><td>${esc(p.name)} <small>${p.pack}</small>${p.cold ? ' ' + tag('❄ cold chain', '#38bdf8') : ''}</td><td>${inr(p.mrp)}</td><td>${inr(bp)}</td><td class="good">${((G.sellPrice(pid, 'R') / bp - 1) * 100).toFixed(1)}%</td><td>${G.stock(pid)}${G.incomingUnits(pid) ? ' <small>+' + G.incomingUnits(pid) + ' coming</small>' : ''}</td><td>${v ? v.toFixed(1) : '–'}</td><td class="${S.req[pid] >= 0.5 && !G.stock(pid) ? 'warn' : ''}">${S.req[pid] >= 0.5 ? Math.max(1, Math.round(S.req[pid])) + '×' : '–'}</td><td class="qty"><input type="number" min="0" step="10" value="${cart[pid] || ''}" placeholder="0" data-cart="${pid}"> ${B('+50', 'add', pid + '|50')} ${B('+200', 'add', pid + '|200')}</td></tr>`;
+    h += `<tr><td>${esc(p.name)} <small>${p.pack}</small>${p.cold ? ' ' + `<span class="cold">${icon('cold')}cold chain</span>` : ''}</td><td>${inr(p.mrp)}</td><td>${inr(bp)}</td><td class="good">${((G.sellPrice(pid, 'R') / bp - 1) * 100).toFixed(1)}%</td><td>${G.stock(pid)}${G.incomingUnits(pid) ? ' <small>+' + G.incomingUnits(pid) + ' coming</small>' : ''}</td><td>${v ? v.toFixed(1) : '–'}</td><td class="${S.req[pid] >= 0.5 && !G.stock(pid) ? 'warn' : ''}">${S.req[pid] >= 0.5 ? Math.max(1, Math.round(S.req[pid])) + '×' : '–'}</td><td class="qty"><input type="number" min="0" step="10" value="${cart[pid] || ''}" placeholder="0" data-cart="${pid}"> ${B('+50', 'add', pid + '|50')} ${B('+200', 'add', pid + '|200')}</td></tr>`;
   }
   h += `</table><div class="foot"><span id="cartline">${cartLine(c.id)}</span><span>${B('+100 of each', 'addall', 100)} ${B('Clear', 'clear')} ${B('Place order', 'po', c.id, 'pri')}</span></div>`;
   h += `<p class="hint">Range in stock: <b>${G.rangeSKUs()}</b> products (order flow ${Math.round(G.breadth() * 100)}%). Rack space: ${G.unitsTotal() + G.incomingUnits()} / ${G.capacity()} units. GST 5% on purchases is your input tax credit.</p>`;
@@ -218,7 +219,7 @@ P.sales = () => {
   const os = S.orders.filter((o) => o.st === 'new');
   let h = `<div class="foot"><span>${os.length} new order(s) · ${S.orders.filter((o) => o.st === 'ok').length} waiting at Billing · ${S.orders.filter((o) => o.st === 'billed').length} waiting at Dispatch</span>${B('Accept all', 'acceptall', '', 'pri', !os.length)}</div>`;
   if (!os.length) return h + empty('No new orders. Orders arrive every day from your customers. Stock more products (see Market Demand) and add accounts in the Customers tab or run campaigns at Marketing.');
-  for (const o of os) { const f = G.fillable(o); h += `<div class="row"><div><b>${esc(o.cust)}</b> ${segTag(o.seg)} <b>${inr(G.orderValue(o))}</b> ${G.creditBlock(o.cust, o.seg) ? tag('CREDIT HOLD', '#f87171') : ''} <small>· needed by ${G.dateStr(o.exp)} · stock covers <span class="${f < 0.5 ? 'bad' : f < 0.95 ? 'warn' : 'good'}">${Math.round(f * 100)}%</span></small><br><small>${lineTxt(o, true)}</small></div><div class="nowrap">${B('Accept', 'accept', o.id, 'pri')} ${B('Decline', 'reject', o.id)}</div></div>`; }
+  for (const o of os) { const f = G.fillable(o); h += `<div class="row"><div><b>${esc(o.cust)}</b> ${segTag(o.seg)} <b>${inr(G.orderValue(o))}</b> ${G.creditBlock(o.cust, o.seg) ? tag('Credit hold', '#f87171') : ''} <small>· needed by ${G.dateStr(o.exp)} · stock covers <span class="${f < 0.5 ? 'bad' : f < 0.95 ? 'warn' : 'good'}">${Math.round(f * 100)}%</span></small><br><small>${lineTxt(o, true)}</small></div><div class="nowrap">${B('Accept', 'accept', o.id, 'pri')} ${B('Decline', 'reject', o.id)}</div></div>`; }
   return h;
 };
 
@@ -232,7 +233,7 @@ function missingStock(oid) {
 P.billing = () => {
   const S = G.S, os = S.orders.filter((o) => o.st === 'ok'), miss = Object.keys(missingStock()).length;
   let h = `<div class="foot"><span>${os.length} accepted order(s) to invoice${miss ? ' · <span class="bad">' + miss + ' product(s) short of stock</span>' : ''}</span><span>${B('Buy all short items' + (miss ? ' (' + miss + ')' : ''), 'buymissing', '', '', !miss)} ${B('Invoice all', 'billall', '', 'pri', !os.length)}</span></div>`;
-  h += os.length ? os.map((o) => `<div class="row"><div><b>${esc(o.cust)}</b> ${segTag(o.seg)} <b>${inr(G.orderValue(o))}</b> + GST ${G.creditBlock(o.cust, o.seg) ? tag('CREDIT HOLD', '#f87171') : ''}<br><small>${lineTxt(o, true)}</small></div><div class="nowrap">${(() => { const m = Object.keys(missingStock(o.id)).length; return B('Buy short items' + (m ? ' (' + m + ')' : ''), 'buymissing', o.id, '', !m) + ' '; })()}${B('Raise invoice', 'bill', o.id, 'pri')} ${B('Cancel', 'reject', o.id)}</div></div>`).join('') : empty('Nothing to invoice. Accept orders at Sales (1st floor).');
+  h += os.length ? os.map((o) => `<div class="row"><div><b>${esc(o.cust)}</b> ${segTag(o.seg)} <b>${inr(G.orderValue(o))}</b> + GST ${G.creditBlock(o.cust, o.seg) ? tag('Credit hold', '#f87171') : ''}<br><small>${lineTxt(o, true)}</small></div><div class="nowrap">${(() => { const m = Object.keys(missingStock(o.id)).length; return B('Buy short items' + (m ? ' (' + m + ')' : ''), 'buymissing', o.id, '', !m) + ' '; })()}${B('Raise invoice', 'bill', o.id, 'pri')} ${B('Cancel', 'reject', o.id)}</div></div>`).join('') : empty('Nothing to invoice. Accept orders at Sales (1st floor).');
   h += '<h3>Recent tax invoices</h3>';
   h += S.invoices.length ? `<table><tr><th>Invoice</th><th>Date</th><th>Customer</th><th>Taxable</th><th>CGST 2.5%</th><th>SGST 2.5%</th><th>Total</th></tr>` + S.invoices.map((i) => `<tr><td>${i.no}</td><td>${G.dateStr(i.day)}</td><td>${esc(i.cust)}</td><td>${inr(i.amt)}</td><td>${inr(i.gst / 2)}</td><td>${inr(i.gst / 2)}</td><td><b>${inr(i.amt + i.gst)}</b></td></tr>`).join('') + '</table>' : empty('No invoices yet.');
   return h;
@@ -240,8 +241,8 @@ P.billing = () => {
 
 P.dispatch = () => {
   const S = G.S, os = S.orders.filter((o) => o.st === 'billed');
-  let h = `<div class="kpis">${kpi('Delivery vans', S.vehicles)}${kpi('Dispatches left today', S.shipLeft, S.shipLeft ? '' : 'bad')}${kpi('Waiting to ship', os.length)}${kpi('Transport', S.strike > 0 ? 'STRIKE' : 'Normal', S.strike > 0 ? 'bad' : 'good')}</div><div class="foot"><span>Freight: ₹100 + 0.2% of invoice per delivery.</span>${B('Ship all', 'shipall', '', 'pri', !os.length)}</div>`;
-  h += os.length ? os.map((o) => `<div class="row"><div><b>${o.no}</b> · ${esc(o.cust)} ${segTag(o.seg)} <b>${inr(o.amt + o.gst)}</b> <small class="${S.day > o.exp ? 'bad' : ''}">· ${S.day > o.exp ? 'LATE' : 'deliver by ' + G.dateStr(o.exp)}</small></div>${B('Ship', 'ship', o.id, 'pri')}</div>`).join('') : empty('Nothing to dispatch. Invoice orders at Billing first.');
+  let h = `<div class="kpis">${kpi('Delivery vans', S.vehicles)}${kpi('Dispatches left today', S.shipLeft, S.shipLeft ? '' : 'bad')}${kpi('Waiting to ship', os.length)}${kpi('Transport', S.strike > 0 ? 'Strike' : 'Normal', S.strike > 0 ? 'bad' : 'good')}</div><div class="foot"><span>Freight: ₹100 + 0.2% of invoice per delivery.</span>${B('Ship all', 'shipall', '', 'pri', !os.length)}</div>`;
+  h += os.length ? os.map((o) => `<div class="row"><div><b>${o.no}</b> · ${esc(o.cust)} ${segTag(o.seg)} <b>${inr(o.amt + o.gst)}</b> <small class="${S.day > o.exp ? 'bad' : ''}">· ${S.day > o.exp ? 'Late' : 'deliver by ' + G.dateStr(o.exp)}</small></div>${B('Ship', 'ship', o.id, 'pri')}</div>`).join('') : empty('Nothing to dispatch. Invoice orders at Billing first.');
   return h;
 };
 
@@ -330,7 +331,7 @@ P.advisor = () => {
   }
   if (tab === 2) return `<p class="hint">Your own figures against a healthy level, and what to do about each one. Sales, margin and days use your last 30 days.</p><table><tr><th>Measure</th><th>Yours</th><th>Healthy</th><th>What it means for you</th></tr>${ADV.numbers().map((n) => `<tr><td><b>${n.name}</b></td><td class="${n.ok === null ? '' : n.ok ? 'good' : 'warn'}"><b>${n.val}</b></td><td class="nowrap">${n.target}</td><td>${n.tip}</td></tr>`).join('')}</table><div class="foot"><span></span>${B('Open Analytics →', 'advgo', 'analytics|0')}</div>`;
   const all = ADV.advice(true), groups = [[3, 'Do first: money at risk'], [2, 'Sales being held up'], [1, 'Ways to grow'], [0, 'Tip of the day']];
-  let h = `<div class="kpis">${kpi('Free cash this week', inrS(ADV.freeCash()), ADV.freeCash() < 0 ? 'bad' : 'good')}${kpi('Order flow from range', Math.round(G.breadth() * 100) + '%', G.breadth() >= 1 ? 'good' : 'warn')}${kpi('Fill rate', S.fillN ? Math.round((S.fillSum / S.fillN) * 100) + '%' : '–')}${kpi('Month closes in', ADV.daysToClose() + ' days')}</div><p class="hint">Updated from your books as you play. Work from the top: the blue button does it for you and Go opens the desk. Free cash is your bank balance after the bills, tax and month-end costs of the next 7 days.</p>`;
+  let h = `<div class="kpis">${kpi('Free cash this week', inrS(ADV.freeCash()), ADV.freeCash() < 0 ? 'bad' : 'good')}${kpi('Order flow from range', Math.round(G.breadth() * 100) + '%', G.breadth() >= 1 ? 'good' : 'warn')}${kpi('Fill rate', S.fillN ? Math.round((S.fillSum / S.fillN) * 100) + '%' : '–')}${kpi('Month closes in', ADV.daysToClose() + ' days')}</div><p class="hint">Updated from your books as you play. Work from the top: the green button does it for you and Go opens the desk. Free cash is your bank balance after the bills, tax and month-end costs of the next 7 days.</p>`;
   h += doAllBar('advisor');
   for (const [lv, t] of groups) { const a = all.filter((x) => x.level === lv); if (a.length) h += `<h3>${t}</h3>` + a.map((x) => adviceRow(x, x.area, AREA_C[x.area], later(x.id) ? B('Show in box again', 'unlater', x.id) + ' ' : '')).join(''); }
   return h;
@@ -340,7 +341,7 @@ let boxHtml = '';
 export function adviceBox() {
   const S = G.S, el = $('#advice'); if (!el || !S) return;
   const shut = !!S.seen._adv, a = ADV.top();
-  let h = `<div class="ahead"><b>💡 What to do today</b><span><button data-x="all">See all</button><button data-x="fold" title="Show or hide (T)">${shut ? '▾' : '▴'}</button></span></div>`;
+  let h = `<div class="ahead"><b>What to do today</b><span><button data-x="all">See all</button><button data-x="fold" title="Show or hide (T)" aria-label="Show or hide advice">${icon(shut ? 'down' : 'up')}</button></span></div>`;
   if (shut) h += `<small>${esc(a[0].title)}</small>`;
   else {
     const ids = DO.queue('advisor');
@@ -366,7 +367,7 @@ function initAdvice() {
 P.hr = () => {
   const S = G.S;
   let h = `<div class="kpis">${kpi('Employees', G.staffTotal())}${kpi('Monthly payroll', inrS(G.payroll()))}${kpi('You', 'Proprietor')}</div><p class="hint">Staff do their department’s work every morning, so you can stop running between desks and focus on growth. Joining cost is half a month’s salary.</p><table><tr><th>Department</th><th>Role</th><th>Salary / month</th><th>What they do</th><th>Team</th><th></th></tr>`;
-  for (const k in ROLES) { const r = ROLES[k]; h += `<tr><td>${DEPT[k].icon} ${DEPT[k].name}</td><td>${r[0]}</td><td>${inr(r[1])}</td><td><small>${r[2]}</small></td><td><b>${S.staff[k]}</b></td><td class="nowrap">${B('Hire', 'hire', k, 'pri', S.staff[k] >= 5)} ${B('Relieve', 'fire', k, '', !S.staff[k])}</td></tr>`; }
+  for (const k in ROLES) { const r = ROLES[k]; h += `<tr><td><span class="who">${icon(k)}${DEPT[k].name}</span></td><td>${r[0]}</td><td>${inr(r[1])}</td><td><small>${r[2]}</small></td><td><b>${S.staff[k]}</b></td><td class="nowrap">${B('Hire', 'hire', k, 'pri', S.staff[k] >= 5)} ${B('Relieve', 'fire', k, '', !S.staff[k])}</td></tr>`; }
   return h + '</table>';
 };
 
@@ -375,14 +376,14 @@ P.analytics = () => {
   const rc = G.sum(S.recv, (r) => r.amt), last = S.hist.slice(-30), rev30 = G.sum(last, (d) => d.rev) || 1;
   let h = `<div class="kpis">${kpi('Lifetime sales', inrS(total > 1 ? total : 0))}${kpi('Blended gross margin', total > 1 ? ((1 - G.sum(Object.keys(tc), (k) => tc[k]) / total) * 100).toFixed(1) + '%' : '–')}${kpi('Fill rate', S.fillN ? Math.round((S.fillSum / S.fillN) * 100) + '%' : '–')}${kpi('Debtor days', last.length ? Math.round(rc / (rev30 / last.length)) : '–')}${kpi('Inventory days', last.length ? Math.round(G.invValue() / (rev30 / last.length)) : '–')}</div>`;
   h += '<h3>Revenue and margin by channel</h3><table><tr><th>Channel</th><th>Sales</th><th>Share</th><th>Gross profit</th><th>Margin</th><th style="width:34%"></th></tr>';
-  for (const k in CHANNELS) { const mg = tr[k] ? (1 - tc[k] / tr[k]) : 0; h += `<tr><td><b style="color:${CH_COLOR[k]}">${CHANNELS[k]}</b></td><td>${inr(tr[k])}</td><td>${((tr[k] / total) * 100).toFixed(0)}%</td><td>${inr(tr[k] - tc[k])}</td><td class="${mg > 0.2 ? 'good' : mg < 0 ? 'bad' : ''}"><b>${tr[k] ? (mg * 100).toFixed(1) + '%' : '–'}</b></td><td>${bar(tr[k] / total, CH_COLOR[k])}</td></tr>`; }
+  for (const k in CHANNELS) { const mg = tr[k] ? (1 - tc[k] / tr[k]) : 0; h += `<tr><td><b>${tag(CHANNELS[k], CH_COLOR[k])}</b></td><td>${inr(tr[k])}</td><td>${((tr[k] / total) * 100).toFixed(0)}%</td><td>${inr(tr[k] - tc[k])}</td><td class="${mg > 0.2 ? 'good' : mg < 0 ? 'bad' : ''}"><b>${tr[k] ? (mg * 100).toFixed(1) + '%' : '–'}</b></td><td>${bar(tr[k] / total, CH_COLOR[k])}</td></tr>`; }
   h += '</table>' + insightView() + '<h3>Daily sales, last 30 days</h3>';
   const mx = Math.max(1, ...last.map((d) => d.rev));
   h += last.length ? `<p class="hint">Click a bar to see that day’s figures.</p><div class="chart">${last.map((d) => `<i data-a="bar" data-v="${d.d}" class="${st.bar === d.d ? 'on' : ''}" title="${G.dateStr(d.d)}: ${inr(d.rev)}" style="height:${Math.max(2, (d.rev / mx) * 100)}%"></i>`).join('')}</div>` : empty('Charts appear after your first day of trading.');
   const sel = last.find((d) => d.d === st.bar);
   if (sel) {
     const avg = G.sum(last, (d) => d.rev) / last.length, cost = sel.opex || 0, net = sel.gp - cost, rank = 1 + last.filter((d) => d.rev > sel.rev).length, vs = avg > 0 ? Math.round((sel.rev / avg - 1) * 100) : 0;
-    h += `<div class="foot"><b>${G.dateStr(sel.d)} · Day ${sel.d}</b>${B('✕ Close', 'bar', sel.d)}</div><div class="kpis">${kpi('Sales', inr(sel.rev))}${kpi('Gross profit', inr(sel.gp), sel.gp < 0 ? 'bad' : 'good')}${kpi('Margin', sel.rev ? ((sel.gp / sel.rev) * 100).toFixed(1) + '%' : '–')}${kpi('Costs paid', inr(cost))}${kpi('Net for the day', inr(net), net < 0 ? 'bad' : 'good')}${kpi('Vs 30-day average', avg > 0 ? (vs >= 0 ? '+' : '') + vs + '%' : '–', vs >= 0 ? 'good' : 'warn')}</div><p class="hint">Rank ${rank} of ${last.length} days by sales. Costs paid covers freight, penalties, hiring and campaigns; salaries, rent and power land on the first day of each month.</p>`;
+    h += `<div class="foot"><b>${G.dateStr(sel.d)} · Day ${sel.d}</b>${B('Close', 'bar', sel.d)}</div><div class="kpis">${kpi('Sales', inr(sel.rev))}${kpi('Gross profit', inr(sel.gp), sel.gp < 0 ? 'bad' : 'good')}${kpi('Margin', sel.rev ? ((sel.gp / sel.rev) * 100).toFixed(1) + '%' : '–')}${kpi('Costs paid', inr(cost))}${kpi('Net for the day', inr(net), net < 0 ? 'bad' : 'good')}${kpi('Vs 30-day average', avg > 0 ? (vs >= 0 ? '+' : '') + vs + '%' : '–', vs >= 0 ? 'good' : 'warn')}</div><p class="hint">Rank ${rank} of ${last.length} days by sales. Costs paid covers freight, penalties, hiring and campaigns; salaries, rent and power land on the first day of each month.</p>`;
   }
   const pdays = last.filter((d) => 'buy' in d), pmx = Math.max(1, ...last.map((d) => d.buy || 0));
   h += '<h3>Daily purchases, last 30 days</h3>';
@@ -391,7 +392,7 @@ P.analytics = () => {
   if (ps) {
     const b = ps.buy || 0, gross = b * (1 + GST), cr = ps.bcr || 0, pavg = G.sum(pdays, (d) => d.buy || 0) / pdays.length, pvs = pavg > 0 ? Math.round((b / pavg - 1) * 100) : 0;
     const cos = Object.keys(ps.bc || {}).sort((x, y) => ps.bc[y] - ps.bc[x]);
-    h += `<div class="foot"><b>${G.dateStr(ps.d)} · Day ${ps.d}</b>${B('✕ Close', 'pbar', ps.d)}</div><div class="kpis">${kpi('Bought, before GST', inr(b))}${kpi('GST paid (input credit)', inr(b * GST))}${kpi('Paid in cash', inr(gross - cr))}${kpi('On supplier credit', inr(cr))}${kpi('Orders · units', (ps.bn || 0) + ' · ' + Math.round(ps.bu || 0).toLocaleString('en-IN'))}${kpi('Vs 30-day average', pavg > 0 ? (pvs >= 0 ? '+' : '') + pvs + '%' : '–', pvs > 50 ? 'warn' : '')}</div>`;
+    h += `<div class="foot"><b>${G.dateStr(ps.d)} · Day ${ps.d}</b>${B('Close', 'pbar', ps.d)}</div><div class="kpis">${kpi('Bought, before GST', inr(b))}${kpi('GST paid (input credit)', inr(b * GST))}${kpi('Paid in cash', inr(gross - cr))}${kpi('On supplier credit', inr(cr))}${kpi('Orders · units', (ps.bn || 0) + ' · ' + Math.round(ps.bu || 0).toLocaleString('en-IN'))}${kpi('Vs 30-day average', pavg > 0 ? (pvs >= 0 ? '+' : '') + pvs + '%' : '–', pvs > 50 ? 'warn' : '')}</div>`;
     h += `<p class="hint">Company orders ${inr(ps.po || 0)} · trade market ${inr(ps.spot || 0)} · own-brand batches ${inr(ps.mfg || 0)}. Sales that day were ${inr(ps.rev)}${b ? ', ' + (ps.rev / b).toFixed(2) + '× what you bought' : ''}.</p>`;
     h += cos.length ? `<table><tr><th>Supplier</th><th>Bought, before GST</th><th>Share</th><th style="width:34%"></th></tr>${cos.map((c) => `<tr><td>${G.compName(c)}${S.auth[c] ? ' <b class="good">✓</b>' : ''}</td><td>${inr(ps.bc[c])}</td><td>${Math.round((ps.bc[c] / Math.max(1, b)) * 100)}%</td><td>${bar(ps.bc[c] / Math.max(1, b), c === 'own' ? '#c084fc' : COMPANY[c] ? COMPANY[c].color : '#94a3b8')}</td></tr>`).join('')}</table>` : empty('Nothing was bought that day.');
   }
@@ -525,12 +526,12 @@ const A = {
   close: () => { closePanel(); },
 };
 
-const body = () => `${G.S.seen[cur] || !TIPS[cur] ? '' : `<div class="tip"><span>💡</span><div><b>First visit</b><br>${TIPS[cur]}</div>${B('Got it', 'tipok')}</div>`}${P[cur]()}`;
+const body = () => `${G.S.seen[cur] || !TIPS[cur] ? '' : `<div class="tip"><div><b>First visit</b><br>${TIPS[cur]}</div>${B('Got it', 'tipok')}</div>`}${P[cur]()}`;
 export function render() {
   if (!cur) return;
   const d = cur === 'advisor' ? ADVISOR : DEPT[cur], old = $('#pbody'), top = old ? old.scrollTop : 0;
-  const tabs = TABS[cur] ? `<div class="tabs">${TABS[cur].map((t, i) => `<button class="${i === tab && !searching() ? 'on' : ''}" data-a="tab" data-v="${i}">${t}</button>`).join('')}${cur === 'purchase' ? `<input id="psearch" type="search" placeholder="🔍 Search products" aria-label="Search products" autocomplete="off" value="${esc(st.q)}">` : ''}</div>` : '';
-  $('#panel').innerHTML = `<div class="phead" style="--c:${d.color}"><div><h2>${d.icon} ${d.name}</h2><small>${d.blurb}${cur === 'advisor' ? '' : d.lv ? ' · 1st floor' : ' · Ground floor'}</small></div><div class="pcash">Bank <b>${inrS(G.S.cash)}</b>${B('✕ Close (Esc)', 'close')}</div></div>${tabs}<div id="pbody">${body()}</div>`;
+  const tabs = TABS[cur] ? `<div class="tabs">${TABS[cur].map((t, i) => `<button class="${i === tab && !searching() ? 'on' : ''}" data-a="tab" data-v="${i}">${t}</button>`).join('')}${cur === 'purchase' ? `<input id="psearch" type="search" placeholder="Search products" aria-label="Search products" autocomplete="off" value="${esc(st.q)}">` : ''}</div>` : '';
+  $('#panel').innerHTML = `<div class="phead" style="--c:${d.color}">${icon(d.id)}<div><h2>${d.name}</h2><small>${d.blurb}${cur === 'advisor' ? '' : d.lv ? ' · 1st floor' : ' · Ground floor'}</small></div><div class="pcash"><span>Bank <b>${inrS(G.S.cash)}</b></span><button class="btn" data-a="close" data-v="" title="Close (Esc)">${icon('close')}Close</button></div></div>${tabs}<div id="pbody">${body()}</div>`;
   $('#pbody').scrollTop = top;
 }
 export function openPanel(id, t = 0) { if (cur && cur !== id && G.S) G.S.seen[cur] = 1; cur = id; tab = t; st.q = ''; $('#overlay').classList.add('show'); render(); }
@@ -560,7 +561,8 @@ export function initUI() {
 export function directory(onPick) {
   const p = G.pending(), el = $('#dir');
   if (el.classList.contains('show')) { el.classList.remove('show'); return; }
-  el.innerHTML = `<div class="dirbox"><h2>Department directory</h2><small>Click to walk straight there (intercom shortcut). Esc to close.</small><div class="dgrid">${DEPTS.map((d) => `<button data-d="${d.id}" style="--c:${d.color}"><span>${d.icon}</span><b>${d.name}</b><small>${d.lv ? '1st floor' : 'Ground floor'}</small>${p[d.id] ? '<em>' + p[d.id] + '</em>' : ''}</button>`).join('')}</div></div>`;
+  const floor = (lv, name) => `<h3>${name}</h3><div class="dgrid">${DEPTS.filter((d) => d.lv === lv).map((d) => `<button data-d="${d.id}" style="--c:${d.color}">${icon(d.id)}<b>${d.name}</b>${p[d.id] ? '<em>' + p[d.id] + '</em>' : ''}</button>`).join('')}</div>`;
+  el.innerHTML = `<div class="dirbox"><h2>Department directory</h2><small>Click to walk straight there (intercom shortcut). Esc to close. Numbers show work waiting.</small>${floor(1, '1st floor')}${floor(0, 'Ground floor')}</div>`;
   el.classList.add('show');
   el.onclick = (e) => { const b = e.target.closest('[data-d]'); el.classList.remove('show'); if (b) onPick(b.dataset.d); };
 }

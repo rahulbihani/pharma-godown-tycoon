@@ -3,6 +3,7 @@ import * as W from './world.js';
 import * as G from './sim.js';
 import * as UI from './ui.js';
 import { DAY_SECONDS, DEPTS } from './data.js';
+import { icon } from './icons.js';
 
 const $ = (s) => document.querySelector(s);
 const keys = {};
@@ -24,10 +25,10 @@ function hud() {
   $('#f1').textContent = p.sales; $('#f2').textContent = p.billing; $('#f3').textContent = p.dispatch;
   $('#f4').textContent = p.cr + p.claims + p.tax;
   const q = G.QUESTS[S.q];
-  $('#quest').innerHTML = (q ? '<small>GOAL ' + (S.q + 1) + ' / ' + G.QUESTS.length + '</small>' + q[0] : '<small>ALL GOALS COMPLETE</small>You are a Pharma Baron. Keep growing!') + '<div id="guide"></div>';
+  $('#quest').innerHTML = (q ? '<small>Goal ' + (S.q + 1) + ' of ' + G.QUESTS.length + '</small>' + q[0] : '<small>All goals complete</small>You are a Pharma Baron. Keep growing!') + '<div id="guide"></div>';
   UI.adviceBox(); layout();
   W.setGuide(guideOn && q && q[2] ? q[2] : null); guideText();
-  $('#pause').textContent = paused ? '▶' : '⏸';
+  $('#pause').innerHTML = icon(paused ? 'play' : 'pause'); $('#pause').classList.toggle('on', paused);
   document.querySelectorAll('[data-sp]').forEach((b) => b.classList.toggle('on', +b.dataset.sp === speed));
 }
 // the top bar wraps on narrow windows: keep the side columns below it
@@ -38,7 +39,7 @@ function guideText() {
   const g = W.guideInfo();
   if (!g) { el.innerHTML = guideOn ? '' : '<small>Path hidden · <kbd>G</kbd> to show</small>'; return; }
   const d = DEPTS.find((x) => x.id === g.id);
-  el.innerHTML = '➜ ' + d.icon + ' <b>' + d.name + '</b> · ' + (g.other ? (d.lv ? 'go UP the stairs (right side)' : 'go DOWN the stairs') : Math.max(0, Math.round(g.dist)) + ' m') + ' <small>· follow the yellow arrows · <kbd>G</kbd> hide</small>';
+  el.innerHTML = icon(d.id) + '<span><b>' + d.name + '</b> · ' + (g.other ? (d.lv ? 'go up the stairs, on the right' : 'go down the stairs') : Math.max(0, Math.round(g.dist)) + ' m') + ' <small>· follow the yellow arrows · <kbd>G</kbd> hide</small></span>';
 }
 function feed(msg, kind) {
   const el = document.createElement('div'); el.className = 'news ' + kind; el.textContent = msg;
@@ -102,7 +103,7 @@ $('#resetbtn').onclick = () => {
   const b = $('#resetbtn');
   if (Date.now() - resetArm < 4000) { G.wipe(); location.reload(); return; }
   resetArm = Date.now(); b.textContent = 'Erase save? Click again'; b.classList.add('on');
-  setTimeout(() => { b.textContent = '↺'; b.classList.remove('on'); }, 4000);
+  setTimeout(() => { b.innerHTML = icon('reset'); b.classList.remove('on'); }, 4000);
 };
 $('#firmin').addEventListener('keydown', (e) => { if (e.code === 'Enter') begin(true); });
 
@@ -117,13 +118,14 @@ function loop() {
   }
   $('#dayprog').style.width = ((G.S.t / DAY_SECONDS) * 100).toFixed(1) + '%';
   const n = W.nearest();
-  if (n !== near) { near = n; const pr = $('#prompt'); pr.classList.toggle('show', !!n); if (n) pr.innerHTML = '<kbd>E</kbd> Open ' + n.icon + ' <b>' + n.name + '</b><small>' + n.blurb + '</small>'; }
+  if (n !== near) { near = n; const pr = $('#prompt'); pr.classList.toggle('show', !!n); if (n) pr.innerHTML = '<kbd>E</kbd><span>Open <b>' + n.name + '</b><small>' + n.blurb + '</small></span>'; }
   hudT += dt; if (hudT > 0.5) { hudT = 0; $('#floor').textContent = W.floorName(); guideText(); }
 }
 
 W.initWorld($('#game'));
 W.setFirm('Pharma Godown Tycoon'); W.setStockFill(0.85);
 UI.initUI();
+document.querySelectorAll('[data-ic]').forEach((e) => e.insertAdjacentHTML('afterbegin', icon(e.dataset.ic)));
 if (G.hasSave()) $('#contbtn').style.display = '';
 $('#start').classList.add('show');
 loop();
