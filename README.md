@@ -54,3 +54,7 @@ Then open http://localhost:8000. It uses [three.js](https://threejs.org/) from a
 ## Note
 
 Company names are used only as supplier references. Products are generic molecules, and all prices, schemes and events are fictional and simplified for play. This is a game, not business, tax or medical advice.
+
+## License
+
+[MIT](LICENSE)
