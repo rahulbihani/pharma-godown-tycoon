@@ -2,9 +2,22 @@
 
 A 3D business simulation you play in the browser. Walk around a two-floor medicine warehouse (a *godown*) and grow it from a small trader into a super stockist: buy from 20 pharma companies, sell to wholesalers, chemists, doctor clinics, hospitals, e-pharmacies and your own online portal, and keep cash, credit, GST, claims and staff under control.
 
-**▶ Play it: https://rahulbihani.github.io/pharma-godown-tycoon/**
+## [▶ Play the game](https://rahulbihani.github.io/pharma-godown-tycoon/)
 
-Your progress is saved in your browser automatically.
+It runs in your browser with nothing to install, and your progress is saved there automatically.
+
+[![Start screen beside the 3D warehouse, with stocked racks and the first-floor offices](screenshots/start.webp)](https://rahulbihani.github.io/pharma-godown-tycoon/)
+
+## Screenshots
+
+| | |
+| --- | --- |
+| ![Warehouse floor with racks, a forklift, the stairs and the daily advice box](screenshots/warehouse.webp)<br>**The warehouse floor**, with your goal and daily advice on the left | ![First-floor offices with a coloured desk for each department](screenshots/offices.webp)<br>**The first-floor offices**, with eight of the 13 departments |
+| ![Dispatch desk at the loading dock with three staff in hi-vis vests](screenshots/dispatch.webp)<br>**The dispatch dock**, where hired staff ship your orders | ![Purchase desk listing pharma companies, products, rates and demand](screenshots/purchase.webp)<br>**Purchase**: rates, stock and demand for each company |
+
+![Analytics desk showing sales, share and margin for each sales channel](screenshots/analytics.webp)
+
+**Analytics**: which sales channels earn the most, and what to do next
 
 ## What you do
 
@@ -23,6 +36,8 @@ Your progress is saved in your browser automatically.
 | Tab | Department directory: jump to any desk |
 | G | Show or hide the arrows to your current goal |
 | T | Show or hide the daily advice box |
+| Space | Pause or resume |
+| 1 / 2 / 3 | Game speed: 1×, 2× or 4× |
 | N | Skip to the next day |
 | Esc | Close a desk |
 
