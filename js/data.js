@@ -1,5 +1,6 @@
 // Static game data: suppliers, products, customers, departments.
-// Prices are illustrative game values, not real market prices.
+// Every company here is invented. Prices are illustrative game values, not real market prices.
+// Ids stay the same as earlier versions so old saved games still load.
 
 export const GST = 0.05;          // GST on medicines
 export const PTS_F = 0.686;       // price-to-stockist as a fraction of MRP
@@ -15,45 +16,45 @@ const C = (id, name, city, focus, tier, color, products) => ({
 });
 
 export const COMPANIES = [
-  C('sun', 'Sun Pharma', 'Mumbai', 'Cardiac · Neuro · Gastro', 2, '#f59e0b', [
+  C('sun', 'Suryanex Pharma', 'Mumbai', 'Cardiac · Neuro · Gastro', 2, '#f59e0b', [
     ['Rosuvastatin 10mg', '10 tabs', 185, 'cardiac', 5], ['Levetiracetam 500mg', '10 tabs', 120, 'cns', 3], ['Pantoprazole 40mg', '15 tabs', 110, 'gastro', 5]]),
-  C('cipla', 'Cipla', 'Mumbai', 'Respiratory · Anti-infective', 2, '#0ea5e9', [
+  C('cipla', 'Pranavyu Labs', 'Mumbai', 'Respiratory · Anti-infective', 2, '#0ea5e9', [
     ['Salbutamol Inhaler 100mcg', '200 doses', 160, 'respiratory', 5], ['Budesonide Respules 0.5mg', '5 x 2ml', 210, 'respiratory', 3], ['Azithromycin 500mg', '3 tabs', 72, 'anti-infective', 5]]),
-  C('drl', "Dr. Reddy's", 'Hyderabad', 'Gastro · Pain · Allergy', 2, '#7c3aed', [
+  C('drl', 'Deccan Remedia', 'Hyderabad', 'Gastro · Pain · Allergy', 2, '#7c3aed', [
     ['Omeprazole 20mg', '15 caps', 65, 'gastro', 5], ['Cetirizine 10mg', '10 tabs', 22, 'respiratory', 4], ['Ketorolac 10mg DT', '10 tabs', 95, 'pain', 3]]),
-  C('lupin', 'Lupin', 'Mumbai', 'Anti-TB · Diabetes · Cephalosporins', 2, '#16a34a', [
+  C('lupin', 'Kesarix Healthcare', 'Mumbai', 'Anti-TB · Diabetes · Cephalosporins', 2, '#16a34a', [
     ['Rifampicin + Isoniazid', '10 tabs', 140, 'anti-infective', 2], ['Metformin SR 500mg', '10 tabs', 48, 'diabetes', 5], ['Cefixime 200mg', '10 tabs', 110, 'anti-infective', 4]]),
-  C('zydus', 'Zydus Lifesciences', 'Ahmedabad', 'Cardiac · Gastro · Respiratory', 1, '#0891b2', [
+  C('zydus', 'Sabarmed Lifesciences', 'Ahmedabad', 'Cardiac · Gastro · Respiratory', 1, '#0891b2', [
     ['Atorvastatin 10mg', '10 tabs', 90, 'cardiac', 5], ['Pantoprazole + Domperidone', '10 caps', 150, 'gastro', 4], ['Etofylline + Theophylline', '30 tabs', 35, 'respiratory', 3]]),
-  C('torrent', 'Torrent Pharma', 'Ahmedabad', 'Cardiac · CNS', 1, '#dc2626', [
+  C('torrent', 'Narmadex Pharma', 'Ahmedabad', 'Cardiac · CNS', 1, '#dc2626', [
     ['Losartan 50mg', '10 tabs', 75, 'cardiac', 4], ['Escitalopram 10mg', '10 tabs', 105, 'cns', 3], ['Nebivolol 5mg', '10 tabs', 130, 'cardiac', 3]]),
-  C('mankind', 'Mankind Pharma', 'New Delhi', 'Mass market · Antibiotics · Vitamins', 1, '#ea580c', [
+  C('mankind', 'Lokvita Pharma', 'New Delhi', 'Mass market · Antibiotics · Vitamins', 1, '#ea580c', [
     ['Amoxicillin + Clavulanate 625', '10 tabs', 205, 'anti-infective', 5], ['Multivitamin Capsules', '15 caps', 110, 'vitamins', 4], ['Telmisartan 40mg', '10 tabs', 70, 'cardiac', 5]]),
-  C('auro', 'Aurobindo Pharma', 'Hyderabad', 'Anti-infectives', 0, '#2563eb', [
+  C('auro', 'Golconda Bioremedies', 'Hyderabad', 'Anti-infectives', 0, '#2563eb', [
     ['Cefpodoxime 200mg', '10 tabs', 135, 'anti-infective', 4], ['Ciprofloxacin 500mg', '10 tabs', 42, 'anti-infective', 4], ['Levofloxacin 500mg', '10 tabs', 95, 'anti-infective', 3]]),
-  C('alkem', 'Alkem Laboratories', 'Mumbai', 'Anti-infective · Gastro · Pain', 1, '#be123c', [
+  C('alkem', 'Konkanix Labs', 'Mumbai', 'Anti-infective · Gastro · Pain', 1, '#be123c', [
     ['Cefuroxime 500mg', '10 tabs', 290, 'anti-infective', 3], ['Rabeprazole 20mg', '10 tabs', 85, 'gastro', 4], ['Paracetamol 650mg', '15 tabs', 32, 'pain', 5]]),
-  C('abbott', 'Abbott India', 'Mumbai', 'Thyroid · Women’s health · Gastro', 2, '#0284c7', [
+  C('abbott', 'Meridiana Health India', 'Mumbai', 'Thyroid · Women’s health · Gastro', 2, '#0284c7', [
     ['Levothyroxine 50mcg', '100 tabs', 140, 'hormone', 5], ['Dydrogesterone 10mg', '10 tabs', 620, 'gynae', 3], ['Antacid Gel', '200 ml', 130, 'gastro', 4]]),
-  C('glen', 'Glenmark', 'Mumbai', 'Derma · Respiratory · Cardiac', 1, '#059669', [
+  C('glen', 'Sahyamed Therapeutics', 'Mumbai', 'Derma · Respiratory · Cardiac', 1, '#059669', [
     ['Clotrimazole Cream 1%', '30 g', 85, 'derma', 4], ['Telmisartan + Amlodipine', '10 tabs', 160, 'cardiac', 4], ['Montelukast + Levocetirizine', '10 tabs', 180, 'respiratory', 5]]),
-  C('intas', 'Intas Pharmaceuticals', 'Ahmedabad', 'CNS · Oncology', 1, '#9333ea', [
+  C('intas', 'Ambavati Pharma', 'Ahmedabad', 'CNS · Oncology', 1, '#9333ea', [
     ['Clonazepam 0.5mg', '10 tabs', 38, 'cns', 4], ['Sertraline 50mg', '10 tabs', 78, 'cns', 3], ['Imatinib 400mg', '10 tabs', 1900, 'onco', 1]]),
-  C('macleods', 'Macleods', 'Mumbai', 'Cardiac · Diabetes · Anti-infective', 0, '#ca8a04', [
+  C('macleods', 'Marinex Pharma', 'Mumbai', 'Cardiac · Diabetes · Anti-infective', 0, '#ca8a04', [
     ['Amlodipine 5mg', '10 tabs', 28, 'cardiac', 5], ['Ofloxacin + Ornidazole', '10 tabs', 110, 'anti-infective', 4], ['Glimepiride 2mg', '10 tabs', 60, 'diabetes', 4]]),
-  C('biocon', 'Biocon', 'Bengaluru', 'Insulins · Biologics (cold chain)', 2, '#db2777', [
+  C('biocon', 'Nandibio Labs', 'Bengaluru', 'Insulins · Biologics (cold chain)', 2, '#db2777', [
     ['Insulin Glargine Cartridge', '3 ml', 620, 'diabetes', 3, 1], ['Human Insulin 30/70 Vial', '10 ml', 160, 'diabetes', 4, 1], ['Tacrolimus 1mg', '10 caps', 310, 'onco', 1]]),
-  C('ipca', 'Ipca Laboratories', 'Mumbai', 'Pain · Anti-malarial · Rheumatology', 0, '#65a30d', [
+  C('ipca', 'Vaitarna Labs', 'Mumbai', 'Pain · Anti-malarial · Rheumatology', 0, '#65a30d', [
     ['Hydroxychloroquine 200mg', '10 tabs', 95, 'pain', 3], ['Aceclofenac + Paracetamol', '10 tabs', 70, 'pain', 5], ['Artemether + Lumefantrine', '6 tabs', 190, 'anti-infective', 2]]),
-  C('alembic', 'Alembic Pharma', 'Vadodara', 'Macrolides · Cough & cold', 0, '#0d9488', [
+  C('alembic', 'Vishwamitri Pharma', 'Vadodara', 'Macrolides · Cough & cold', 0, '#0d9488', [
     ['Azithromycin 250mg', '6 tabs', 68, 'anti-infective', 4], ['Cough Syrup', '100 ml', 115, 'respiratory', 5], ['Roxithromycin 150mg', '10 tabs', 88, 'anti-infective', 2]]),
-  C('ajanta', 'Ajanta Pharma', 'Mumbai', 'Ophthalmology · Derma · Cardiac', 0, '#4f46e5', [
+  C('ajanta', 'Elloravis Pharma', 'Mumbai', 'Ophthalmology · Derma · Cardiac', 0, '#4f46e5', [
     ['Lubricant Eye Drops', '10 ml', 145, 'eye', 4], ['Metoprolol XR 50mg', '10 tabs', 92, 'cardiac', 4], ['Antifungal Lotion', '30 ml', 165, 'derma', 3]]),
-  C('gsk', 'GSK Pharma India', 'Mumbai', 'Antibiotics · Vaccines · Nutrition', 2, '#f97316', [
+  C('gsk', 'Westbridge Pharma India', 'Mumbai', 'Antibiotics · Vaccines · Nutrition', 2, '#f97316', [
     ['Amoxicillin + Clavulanate 625 (Premium)', '10 tabs', 225, 'anti-infective', 5], ['Calcium + Vitamin D3', '15 tabs', 125, 'vitamins', 4], ['Hepatitis-B Vaccine', '1 ml', 320, 'vaccine', 2, 1]]),
-  C('pfizer', 'Pfizer India', 'Mumbai', 'Vitamins · Pain · Neuro', 2, '#1d4ed8', [
+  C('pfizer', 'Northpoint Pharma India', 'Mumbai', 'Vitamins · Pain · Neuro', 2, '#1d4ed8', [
     ['B-Complex + Vitamin C', '20 caps', 55, 'vitamins', 5], ['Pregabalin 75mg', '10 caps', 210, 'cns', 4], ['Piroxicam 20mg DT', '10 tabs', 95, 'pain', 3]]),
-  C('emcure', 'Emcure Pharma', 'Pune', 'Gynaecology · Iron · Haematology', 0, '#b45309', [
+  C('emcure', 'Indrayani Pharma', 'Pune', 'Gynaecology · Iron · Haematology', 0, '#b45309', [
     ['Iron Sucrose Injection', '5 ml', 290, 'gynae', 2], ['Ferrous Ascorbate + Folic Acid', '10 tabs', 155, 'gynae', 4], ['Tranexamic Acid 500mg', '10 tabs', 210, 'gynae', 3]]),
 ];
 
