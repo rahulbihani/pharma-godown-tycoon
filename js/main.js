@@ -4,6 +4,7 @@ import * as G from './sim.js';
 import * as UI from './ui.js';
 import { DAY_SECONDS, DEPTS } from './data.js';
 import { icon } from './icons.js';
+import { initTouch } from './touch.js';
 
 const $ = (s) => document.querySelector(s);
 const keys = {};
@@ -95,6 +96,7 @@ $('#dirbtn').onclick = () => UI.directory((id) => { W.teleport(id); UI.openPanel
 $('#pause').onclick = () => { paused = !paused; hud(); };
 $('#nextday').onclick = () => { if (!G.S.over) { G.S.t = 0; G.nextDay(); } };
 $('#prompt').onclick = interact;
+initTouch(keys, interact);
 document.querySelectorAll('[data-sp]').forEach((b) => { b.onclick = () => { speed = +b.dataset.sp; hud(); }; });
 $('#restart').onclick = () => { G.wipe(); location.reload(); };
 // two-step reset (no confirm(): it is blocked in sandboxed frames)

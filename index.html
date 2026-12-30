@@ -165,6 +165,10 @@ label{display:block;font-weight:600}#firmin{width:100%;font-size:18px;min-height
 }
 @media (pointer:coarse){.btn,#ctl button,#advice button,input,select{min-height:44px}}
 .gh{display:inline-flex;align-items:center;gap:6px;color:var(--pri);font-weight:600;text-decoration:none}.gh:hover{text-decoration:underline}.gh svg{width:18px;height:18px}
+#stick{position:fixed;right:16px;bottom:84px;width:108px;height:108px;border-radius:50%;background:rgba(255,255,255,.55);border:2px solid rgba(20,33,28,.35);box-shadow:var(--sh);touch-action:none;z-index:30}
+#stick i{position:absolute;left:50%;top:50%;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;background:var(--pri);box-shadow:0 2px 6px rgba(0,0,0,.3);pointer-events:none}
+#usebtn{position:fixed;right:136px;bottom:110px;width:64px;height:64px;border-radius:50%;border:0;background:var(--goal);color:var(--ink);font-weight:700;font-size:17px;box-shadow:var(--sh);z-index:30}
+@media (pointer:coarse) and (max-width:760px){#feed{bottom:204px}#prompt{bottom:204px}}
 @media (max-height:760px){#start .front{padding-block:20px}#start .box{grid-template-rows:auto auto;overflow:auto}#start h1{font-size:64px}#start .side{padding-block:18px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -199,7 +203,7 @@ label{display:block;font-weight:600}#firmin{width:100%;font-size:18px;min-height
 <div id="help" class="ov"><div class="box">
   <h1>How to run your godown</h1>
   <div class="grid2">
-    <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span><span>Walk (hold <kbd>Shift</kbd> to run). Drag the mouse to look around, scroll to zoom.</span>
+    <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span><span>Walk (hold <kbd>Shift</kbd> to run). Drag the mouse to look around, scroll to zoom. On a phone or tablet, use the joystick to walk and drag the screen to look.</span>
     <span><kbd>E</kbd></span><span>Open the department desk you are standing at (glowing ring).</span>
     <span><kbd>Tab</kbd></span><span>Department directory: jump to any desk.</span>
     <span><kbd>G</kbd></span><span>Show / hide the yellow floor arrows that lead to your current goal.</span>
