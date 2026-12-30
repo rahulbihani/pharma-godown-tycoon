@@ -84,7 +84,7 @@ Bug reports, ideas, translations and pull requests are welcome. There is no buil
 
 ## Note
 
-Company names are used only as supplier references. Products are generic molecules, and all prices, schemes and events are fictional and simplified for play. This is a game, not business, tax or medical advice.
+All companies in the game are invented. Products are generic molecules, and all prices, schemes and events are fictional and simplified for play. This is a game, not business, tax or medical advice.
 
 ## License
 
