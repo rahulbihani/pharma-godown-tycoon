@@ -168,7 +168,24 @@ label{display:block;font-weight:600}#firmin{width:100%;font-size:18px;min-height
 #stick{position:fixed;right:16px;bottom:calc(var(--dock,110px) + 24px);width:108px;height:108px;border-radius:50%;background:rgba(255,255,255,.55);border:2px solid rgba(20,33,28,.35);box-shadow:var(--sh);touch-action:none;z-index:30}
 #stick i{position:absolute;left:50%;top:50%;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;background:var(--pri);box-shadow:0 2px 6px rgba(0,0,0,.3);pointer-events:none}
 #usebtn{position:fixed;right:136px;bottom:calc(var(--dock,110px) + 46px);width:64px;height:64px;border-radius:50%;border:0;background:var(--goal);color:var(--ink);font-weight:700;font-size:17px;box-shadow:var(--sh);z-index:30}
-@media (pointer:coarse) and (max-width:760px){#feed,#prompt{bottom:calc(var(--dock,110px) + 144px)}}
+@media (pointer:coarse){#prompt{bottom:calc(var(--dock,60px) + 24px)}#prompt kbd{display:none}}
+@media (pointer:coarse) and (max-width:760px){#feed,#prompt{bottom:calc(var(--dock,110px) + 144px)}#left{max-height:min(36vh,calc(100% - var(--top,190px) - var(--dock,110px) - 144px))}}
+/* small upright phones: slimmer bars, so the cards fit above the joystick */
+@media (pointer:coarse) and (max-width:360px){#ctl{gap:6px 4px}#ctl button{padding-inline:6px;font-size:14px;gap:4px;min-width:34px}#date{font-size:14px;white-space:nowrap}#dayprogw{width:144px}#top .stat{padding-inline:8px 4px}.stat small{font-size:12px}.stat b{font-size:18px;white-space:nowrap}}
+@media (pointer:coarse) and (max-width:760px) and (max-height:640px) and (orientation:portrait){#top>div{padding-block:4px 2px}#quest{padding:8px 14px 6px;font-size:16px}#guide{margin-top:4px}}
+/* phones held sideways: slim top bar, cards on the left, touch controls on the right */
+@media (pointer:coarse) and (max-height:500px) and (orientation:landscape){
+  #top>div,#top>#brandbox{padding:4px 10px 2px}#top>#brandbox{flex:1 1 110px;flex-direction:column;justify-content:center;align-items:stretch}#brandbox b{font-size:17px}#title,#date{font-size:13px}
+  #top>#datebox{flex:none;flex-direction:column!important;justify-content:center!important;align-items:stretch}#dayprogw{width:auto}#top .stat{flex:none;min-width:0;padding-inline:10px}.stat small,#flow span{font-size:13px}.stat b,#flow b{font-size:18px}
+  #ctl{flex-wrap:nowrap;gap:4px}#ctl button{padding-inline:7px;font-size:14px;gap:4px}
+  #left{width:min(328px,calc(100% - 224px));right:auto;bottom:calc(var(--dock,60px) + 20px);max-height:none}#quest{padding:8px 14px 6px;font-size:16px}#guide{margin-top:4px}
+  #feed,#prompt{top:auto!important;left:auto;right:12px;bottom:calc(var(--dock,60px) + 140px);width:min(300px,calc(100% - 364px));transform:none}#prompt{padding:8px 14px 6px;font-size:16px;white-space:normal}#prompt kbd,.news:nth-child(n+2){display:none}
+}
+/* the smallest phones have no room for the advice card: the Advisor button opens the same list */
+@media (pointer:coarse) and (max-width:760px) and (max-height:600px) and (orientation:portrait),(pointer:coarse) and (max-height:350px) and (orientation:landscape){#advice{display:none}.news{font-size:13px;padding:5px 12px 3px}#prompt{padding:7px 14px 5px;font-size:16px}#prompt small{display:none}}
+/* a little taller: the desk prompt takes the advice card's place while you stand at a desk */
+@media (pointer:coarse) and (max-width:760px) and (max-height:760px) and (orientation:portrait){#hud:has(#prompt.show) #advice{display:none}}
+@media (pointer:coarse) and (max-height:350px) and (orientation:landscape){#feed,#prompt{left:12px;right:auto;width:min(328px,calc(100% - 224px));bottom:calc(var(--dock,60px) + 16px)}}
 @media (max-height:760px){#start .front{padding-block:20px}#start .box{grid-template-rows:auto auto;overflow:auto}#start h1{font-size:64px}#start .side{padding-block:18px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>

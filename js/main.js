@@ -33,7 +33,7 @@ function hud() {
   document.querySelectorAll('[data-sp]').forEach((b) => b.classList.toggle('on', +b.dataset.sp === speed));
 }
 // the top bar wraps on narrow windows: keep the side columns below it
-function layout() { const y = Math.max(96, $('#top').offsetHeight + 18) + 'px'; $('#left').style.top = y; $('#feed').style.top = y; }
+function layout() { const y = Math.max(96, $('#top').offsetHeight + 18) + 'px'; $('#left').style.top = y; $('#feed').style.top = y; $('#hud').style.setProperty('--top', y); }
 window.addEventListener('resize', () => { if (started) layout(); });
 function guideText() {
   const el = $('#guide'); if (!el) return;

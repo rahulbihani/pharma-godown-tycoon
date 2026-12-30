@@ -5,7 +5,7 @@ Notable changes to Pharma Godown Tycoon. Dates are in IST.
 ## Unreleased
 
 ### Added
-- Touch controls for phones and tablets: a joystick to walk and a Use button for desks. They sit above the bottom bar at every screen size.
+- Touch controls for phones and tablets: a joystick to walk and a Use button for desks. They stay clear of the bottom bar and the goal and advice cards, upright or sideways.
 - Link previews: sharing the game link on WhatsApp, LinkedIn, Reddit or X now shows a picture of the game.
 - A link from the game's start and help screens to this repository.
 - Contributor guide, code of conduct, and bug, feature and translation forms.
