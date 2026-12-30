@@ -1,0 +1,16 @@
+name: Translation
+description: Offer to translate the game into your language
+labels: ["translation", "good first issue"]
+body:
+  - type: input
+    id: language
+    attributes:
+      label: Language
+      placeholder: e.g. Hindi
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Anything we should know, such as trade words that are usually left in English.
