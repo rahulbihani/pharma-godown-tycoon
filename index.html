@@ -10,6 +10,15 @@
 <meta property="og:title" content="Pharma Godown Tycoon · India" />
 <meta property="og:description" content="A 3D business sim: run a two-floor pharma warehouse in India as trader, wholesaler and distributor. 13 departments, 20 pharma majors, GST, claims and your own brand." />
 <meta property="og:type" content="website" />
+<meta property="og:url" content="https://rahulbihani.github.io/pharma-godown-tycoon/" />
+<meta property="og:image" content="https://rahulbihani.github.io/pharma-godown-tycoon/screenshots/social-preview.jpg" />
+<meta property="og:image:width" content="1280" />
+<meta property="og:image:height" content="640" />
+<meta property="og:image:alt" content="Pharma Godown Tycoon: a 3D medicine warehouse with racks, desks and the game's title" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Pharma Godown Tycoon · India" />
+<meta name="twitter:description" content="A free 3D business sim in your browser: run a two-floor pharma warehouse in India, from trader to super stockist." />
+<meta name="twitter:image" content="https://rahulbihani.github.io/pharma-godown-tycoon/screenshots/social-preview.jpg" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2317685a'/%3E%3Cpath d='M26 14h12v12h12v12H38v12H26V38H14V26h12z' fill='%234ade80'/%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,400..800&display=swap" />
@@ -155,6 +164,7 @@ label{display:block;font-weight:600}#firmin{width:100%;font-size:18px;min-height
   .box{padding:22px 18px}#start .box{overflow:auto;grid-template-rows:auto auto}#start .front{padding:32px 24px 20px}#start .side{padding:22px 24px}
 }
 @media (pointer:coarse){.btn,#ctl button,#advice button,input,select{min-height:44px}}
+.gh{display:inline-flex;align-items:center;gap:6px;color:var(--pri);font-weight:600;text-decoration:none}.gh:hover{text-decoration:underline}.gh svg{width:18px;height:18px}
 @media (max-height:760px){#start .front{padding-block:20px}#start .box{grid-template-rows:auto auto;overflow:auto}#start h1{font-size:64px}#start .side{padding-block:18px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -205,6 +215,7 @@ label{display:block;font-weight:600}#firmin{width:100%;font-size:18px;min-height
     <li>Start as a <b>Trader</b> buying in the open market, grow accounts to become a <b>Wholesaler</b>, then take company authorisations to become a <b>Distributor</b>.</li>
     <li>Your <b>own brand</b> earns 45–58% margin against 3–12% on company products. Hire staff at HR to automate desks.</li>
   </ul>
+  <p><a class="gh" href="https://github.com/rahulbihani/pharma-godown-tycoon" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.34c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.34.66.07-.52.28-.87.5-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.22 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg>Enjoying it? Star the game on GitHub, report a bug or suggest a feature</a></p>
   <button class="btn pri big" id="helpok">Open the shutters</button>
 </div></div>
 
@@ -221,6 +232,7 @@ label{display:block;font-weight:600}#firmin{width:100%;font-size:18px;min-height
     <label for="firmin">Name of your firm</label>
     <input id="firmin" maxlength="40" value="Sanjeevani Pharma Distributors" />
     <div class="form"><button class="btn pri big" id="newbtn">Start new business</button><button class="btn big" id="contbtn" style="display:none">Continue saved business</button></div>
+    <p><a class="gh" href="https://github.com/rahulbihani/pharma-godown-tycoon" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.34c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.34.66.07-.52.28-.87.5-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.22 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg>Free and open source. Star it on GitHub</a></p>
     <p><small>Company names are used as supplier references only. Products are generic molecules; all prices, schemes and events are fictional and simplified for play. Not business, tax or medical advice.</small></p>
   </div>
 </div></div>
