@@ -19,6 +19,13 @@ export function initTouch(keys, onUse) {
   use.title = 'Open the desk you are standing at';
   hud.append(pad, use);
 
+  // The bottom bar wraps onto more rows on narrow screens, so the CSS places
+  // these controls above its measured height (--dock) instead of a fixed offset.
+  const dock = document.getElementById('dock');
+  new ResizeObserver(() => {
+    if (dock.offsetHeight) hud.style.setProperty('--dock', dock.offsetHeight + 'px');
+  }).observe(dock);
+
   const knob = pad.firstChild;
   let id = null, cx = 0, cy = 0;
   const set = (dx, dy) => {
